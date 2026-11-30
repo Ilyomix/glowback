@@ -16,6 +16,8 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Compile
         run: python -m py_compile glowback.py
+      - name: AOC protocol and lifecycle tests (no hardware)
+        run: python -m unittest discover -s tests -v
       - name: Smoke test (no LED hardware on CI)
         run: |
           python glowback.py --version
